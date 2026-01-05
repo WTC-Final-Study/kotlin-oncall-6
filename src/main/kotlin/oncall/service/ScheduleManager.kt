@@ -1,5 +1,6 @@
 package oncall.service
 
-object ScheduleManager {
+import oncall.model.DayInfo
 
+object ScheduleManager {
 }

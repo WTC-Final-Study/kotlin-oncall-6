@@ -6,6 +6,7 @@ import oncall.model.WorkTurn
 import oncall.parser.parser.StartParser
 import oncall.parser.parser.TurnParser
 import oncall.parser.validator.InputValidator
+import oncall.service.CalendarManager
 import oncall.view.InputView
 import java.lang.Exception
 
@@ -13,6 +14,7 @@ class OncallController {
     fun run() {
         val startValue = inputStartValue()
         val workTurn = inputWorkTurn()
+        generateCalendar(startValue)
     }
 
     private fun inputStartValue(): Start {
@@ -41,5 +43,9 @@ class OncallController {
                 println(e.message)
             }
         }
+    }
+
+    private fun generateCalendar(startValue: Start) {
+        CalendarManager.generateCalendar(startValue)
     }
 }
