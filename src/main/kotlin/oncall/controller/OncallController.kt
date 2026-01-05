@@ -1,12 +1,14 @@
 package oncall.controller
 
 import oncall.constant.message.InputMessage
+import oncall.model.DayInfo
 import oncall.model.Start
 import oncall.model.WorkTurn
 import oncall.parser.parser.StartParser
 import oncall.parser.parser.TurnParser
 import oncall.parser.validator.InputValidator
 import oncall.service.CalendarManager
+import oncall.service.ScheduleManager
 import oncall.view.InputView
 import java.lang.Exception
 
@@ -15,6 +17,7 @@ class OncallController {
         val startValue = inputStartValue()
         val workTurn = inputWorkTurn()
         generateCalendar(startValue)
+        generateSchedule(workTurn)
     }
 
     private fun inputStartValue(): Start {
@@ -47,5 +50,10 @@ class OncallController {
 
     private fun generateCalendar(startValue: Start) {
         CalendarManager.generateCalendar(startValue)
+    }
+
+    private fun generateSchedule(workTurn: WorkTurn) {
+        val calendar = CalendarManager.getCalendar()
+        ScheduleManager.generateSchedule(workTurn, calendar)
     }
 }

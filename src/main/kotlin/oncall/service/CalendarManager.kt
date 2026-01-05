@@ -5,7 +5,9 @@ import oncall.model.DayInfo
 import oncall.model.Start
 
 object CalendarManager {
-    val calendar: MutableMap<Int, DayInfo> = mutableMapOf()
+    private val calendar: MutableMap<Int, DayInfo> = mutableMapOf()
+
+    fun getCalendar() = calendar
 
     fun generateCalendar(startValue: Start) {
         val holidays = getHoliday(startValue.month)
@@ -18,7 +20,6 @@ object CalendarManager {
             calendar[day] = dayInfo
             weekOfDayId++
         }
-        println(calendar)
     }
 
     private fun getHoliday(month: Int): List<Int> {
