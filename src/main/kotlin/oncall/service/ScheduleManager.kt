@@ -25,7 +25,6 @@ object ScheduleManager {
                 weekendIndex = (weekendIndex + 1) % workTurn.weekend.size
             }
         }
-        println(schedule)
     }
 
     private fun setWorker(turn: List<String>, index: Int) {

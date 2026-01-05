@@ -13,7 +13,7 @@ object TurnParser {
         weekendTurn: List<String>
     ): WorkTurn {
         return WorkTurn(
-            weekendTurn, weekendTurn
+            weekdayTurn, weekendTurn
         )
     }
 }
