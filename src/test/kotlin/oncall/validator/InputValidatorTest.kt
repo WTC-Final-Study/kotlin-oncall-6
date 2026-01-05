@@ -79,4 +79,13 @@ class InputValidatorTest {
             InputValidator.validateWeekdayTurn(input)
         }
     }
+
+    @Test
+    fun `평일 순번에 있는 사람이 주말 순번에 없으면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val weekday = "가가,나나,다다,라라,마마"
+            val weekend = "가가,다다,라라,미미,나나"
+            InputValidator.validateWeekendTurn(weekend, weekday)
+        }
+    }
 }
