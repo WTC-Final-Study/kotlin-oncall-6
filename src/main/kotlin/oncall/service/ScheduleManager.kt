@@ -8,6 +8,8 @@ object ScheduleManager {
 
     private val schedule = mutableListOf<String>()
 
+    fun getSchedule() = schedule
+
     fun generateSchedule(workTurn: WorkTurn, calendar: Map<Int, DayInfo>) {
         var weekdayIndex = 0
         var weekendIndex = 0

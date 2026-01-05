@@ -10,6 +10,7 @@ import oncall.parser.validator.InputValidator
 import oncall.service.CalendarManager
 import oncall.service.ScheduleManager
 import oncall.view.InputView
+import oncall.view.OutputView
 import java.lang.Exception
 
 class OncallController {
@@ -18,6 +19,9 @@ class OncallController {
         val workTurn = inputWorkTurn()
         generateCalendar(startValue)
         generateSchedule(workTurn)
+        OutputView.printResult(CalendarManager.getCalendar(),
+            ScheduleManager.getSchedule(),
+            startValue.month)
     }
 
     private fun inputStartValue(): Start {
