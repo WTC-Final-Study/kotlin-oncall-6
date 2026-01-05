@@ -1,5 +1,6 @@
 package oncall.validator
 
+import oncall.parser.validator.InputValidator
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
@@ -73,7 +74,7 @@ class InputValidatorTest {
 
     @Test
     fun `순번을 제대로 입력하면 예외가 발생하지 않는다`() {
-        assertThrows<IllegalArgumentException> {
+        assertDoesNotThrow {
             val input = "가가,나나,다다,라라,마마"
             InputValidator.validateWeekdayTurn(input)
         }
