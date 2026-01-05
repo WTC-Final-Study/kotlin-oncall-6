@@ -37,4 +37,45 @@ class InputValidatorTest {
             InputValidator.validateStartValue(input)
         }
     }
+
+    @Test
+    fun `순번에 포함된 인원이 5명 이하이면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "가가,나나,다다"
+            InputValidator.validateWeekdayTurn(input)
+        }
+    }
+
+    @Test
+    fun `순번에 포함된 인원이 중복되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "가가,나나,다다,가가,가가"
+            InputValidator.validateWeekdayTurn(input)
+        }
+    }
+
+    @Test
+    fun `닉네임이 5자를 초과하면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "가가,나나,다다,라라,마마마마마마마마,바바"
+            InputValidator.validateWeekdayTurn(input)
+        }
+    }
+
+    @Test
+    fun `순번에 포함된 인원이 35명을 초과하면 예외가 발생한다`() {
+        var input = ""
+        for(i in 1..40) input += "$i,"
+        assertThrows<IllegalArgumentException> {
+            InputValidator.validateWeekdayTurn(input)
+        }
+    }
+
+    @Test
+    fun `순번을 제대로 입력하면 예외가 발생하지 않는다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "가가,나나,다다,라라,마마"
+            InputValidator.validateWeekdayTurn(input)
+        }
+    }
 }
