@@ -11,7 +11,7 @@ object InputValidator {
         val weekOfDay = input.split(",").last()
         require(month != null) { ErrorMessage.INVALID_FORMAT.toString() }
         require(month in 1..12) { ErrorMessage.INVALID_FORMAT.toString() }
-        require(WeekOfDay.getDayByText(weekOfDay)?.id in 1..7) { ErrorMessage.INVALID_FORMAT.toString() }
+        require(WeekOfDay.getDayByText(weekOfDay)?.id in 0..6) { ErrorMessage.INVALID_FORMAT.toString() }
     }
 
     fun validateWeekdayTurn(input: String) {

@@ -4,5 +4,5 @@ import oncall.constant.WeekOfDay
 
 data class DayInfo(
     val weekOfDay: WeekOfDay,
-    val isWeekend: Boolean
+    val isHoliday: Boolean
 )
