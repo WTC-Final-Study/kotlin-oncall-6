@@ -21,4 +21,13 @@ object InputValidator {
         require(turns.size == turns.toSet().size) { ErrorMessage.INVALID_FORMAT.toString() }
         require(turns.count { it.length in 1..5 } == turns.size) { ErrorMessage.INVALID_FORMAT.toString() }
     }
+
+    fun validateWeekendTurn(input: String, weekdayTurn: String) {
+        validateWeekdayTurn(input)
+        val weekday = weekdayTurn.split(",")
+        val weekend = input.split(",")
+        weekday.forEach { name ->
+            require(weekend.contains(name)) { ErrorMessage.INVALID_FORMAT.toString() }
+        }
+    }
 }

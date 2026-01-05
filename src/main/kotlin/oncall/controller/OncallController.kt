@@ -12,7 +12,7 @@ import java.lang.Exception
 class OncallController {
     fun run() {
         val startValue = inputStartValue()
-        inputWorkTurn()
+        val workTurn = inputWorkTurn()
     }
 
     private fun inputStartValue(): Start {
@@ -33,6 +33,10 @@ class OncallController {
                 val rawWeekdayTurn = InputView.input(InputMessage.WEEKDAY_TURN.toString())
                 InputValidator.validateWeekdayTurn(rawWeekdayTurn)
                 val parseWeekdayTurn = TurnParser.parse(rawWeekdayTurn)
+                val rawWeekendTurn = InputView.input(InputMessage.WEEKEND_TURN.toString())
+                InputValidator.validateWeekendTurn(rawWeekendTurn, rawWeekdayTurn)
+                val parseWeekendTurn = TurnParser.parse(rawWeekendTurn)
+                return TurnParser.parseWorkTurn(parseWeekdayTurn, parseWeekendTurn)
             } catch (e: Exception) {
                 println(e.message)
             }
