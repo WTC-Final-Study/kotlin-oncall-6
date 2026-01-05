@@ -2,7 +2,9 @@ package oncall.controller
 
 import oncall.constant.message.InputMessage
 import oncall.model.Start
+import oncall.model.WorkTurn
 import oncall.parser.parser.StartParser
+import oncall.parser.parser.TurnParser
 import oncall.parser.validator.InputValidator
 import oncall.view.InputView
 import java.lang.Exception
@@ -25,11 +27,12 @@ class OncallController {
         }
     }
 
-    private fun inputWorkTurn() {
+    private fun inputWorkTurn(): WorkTurn {
         while (true) {
             try {
-                val rawWeekDayTurn = InputView.input(InputMessage.WEEKDAY_TURN.toString())
-                InputValidator.validateWeekdayTurn(rawWeekDayTurn)
+                val rawWeekdayTurn = InputView.input(InputMessage.WEEKDAY_TURN.toString())
+                InputValidator.validateWeekdayTurn(rawWeekdayTurn)
+                val parseWeekdayTurn = TurnParser.parse(rawWeekdayTurn)
             } catch (e: Exception) {
                 println(e.message)
             }
